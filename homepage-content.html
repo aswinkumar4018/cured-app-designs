@@ -1,0 +1,320 @@
+<!-- Homepage Content -->
+<style>
+/* Homepage Specific Styles */
+.hero {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+    color: var(--white);
+    padding: 100px 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: var(--white);
+    color: var(--primary-purple);
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: transform 0.3s;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 30px;
+    border: 2px solid var(--white);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); }
+
+/* Mission Section */
+.mission {
+    padding: 80px 0;
+    background: var(--gray-100);
+}
+
+.mission-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.mission h2 {
+    font-size: 36px;
+    color: var(--primary-purple);
+    margin-bottom: 20px;
+}
+
+.mission p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.mission-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-purple);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--gray-600);
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 36px;
+    color: var(--primary-purple);
+    margin-bottom: 60px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover { transform: translateY(-10px); }
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    color: var(--white);
+}
+
+.feature-card h3 {
+    font-size: 24px;
+    color: var(--primary-purple);
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--gray-600);
+    margin-bottom: 20px;
+}
+
+/* Conference Section */
+.conference {
+    background: var(--primary-pink);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.conference h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.conference p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Newsletter Section */
+.newsletter {
+    background: var(--gray-100);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.newsletter h2 {
+    font-size: 32px;
+    color: var(--primary-purple);
+    margin-bottom: 20px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 15px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+.newsletter-form button {
+    background: var(--primary-purple);
+    color: var(--white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .mission-content { grid-template-columns: 1fr; }
+    .mission-stats { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+}
+</style>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Campaign Urging Research for Eosinophilic Diseases</h1>
+        <p>When doctors told us there was no cure because there was no money for research, we knew we had to act. Join us in fighting for better treatments and a cure.</p>
+        <div class="hero-buttons">
+            <a href="#donation" onclick="navigateTo('donation')" class="btn-primary">DONATE NOW</a>
+            <a href="#about" class="btn-secondary">OUR STORY</a>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="mission" id="about">
+    <div class="container">
+        <div class="mission-content">
+            <div>
+                <h2>Our Mission</h2>
+                <p>CURED is dedicated to those suffering from Eosinophilic Gastrointestinal Diseases (EGID). We raise substantial funding for research, advocate for patients and families, and work to educate and increase awareness about these complex diseases.</p>
+                <p><strong>100% of donations go directly to research - we are an all-volunteer organization.</strong></p>
+            </div>
+            <div class="mission-stats">
+                <div class="stat-item">
+                    <div class="stat-number">$5M+</div>
+                    <div class="stat-label">Donated to Research</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">16,000+</div>
+                    <div class="stat-label">People Impacted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Volunteer Organization</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Biennial</div>
+                    <div class="stat-label">Patient Conference</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="resources">
+    <div class="container">
+        <h2>What We Offer</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Research Funding</h3>
+                <p>We've donated over $5 million to fund vital research for better treatments and cures for eosinophilic diseases.</p>
+                <a href="#" class="btn-secondary" style="color: var(--primary-purple); border-color: var(--primary-purple);">Learn More</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Educational Materials</h3>
+                <p>Comprehensive resources for patients, families, and medical professionals to understand and manage EGID.</p>
+                <a href="#" class="btn-secondary" style="color: var(--primary-purple); border-color: var(--primary-purple);">Resources</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏛️</div>
+                <h3>Advocacy</h3>
+                <p>Fighting for formula coverage legislation and advocating for patient rights at the federal and state level.</p>
+                <a href="#" class="btn-secondary" style="color: var(--primary-purple); border-color: var(--primary-purple);">Get Involved</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Conference Section -->
+<section class="conference" id="events">
+    <div class="container">
+        <h2>Patient Education Conference 2025</h2>
+        <p>Join leading EGID doctors and researchers from around the world for our biennial conference. Connect with other families and learn about the latest research and treatments.</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn-primary">REGISTER NOW</a>
+            <a href="#" class="btn-secondary">LEARN MORE</a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter">
+    <div class="container">
+        <h2>Stay Informed</h2>
+        <p>Subscribe to our newsletter for updates on research, events, and patient resources</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">SUBSCRIBE</button>
+        </div>
+    </div>
+</section>

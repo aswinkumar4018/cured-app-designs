@@ -1,0 +1,194 @@
+<!-- Donation Page Content -->
+<style>
+/* Donation Page Specific Styles */
+.donate-hero {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.donate-hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.donate-hero p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.volunteer-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 15px 30px;
+    border-radius: 25px;
+    display: inline-block;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Impact Section */
+.impact-section {
+    background: var(--white);
+    padding: 60px 0;
+    margin-top: -30px;
+    border-radius: 20px 20px 0 0;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.impact-card {
+    background: var(--white);
+    border: 2px solid var(--gray-200);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.impact-card:hover {
+    border-color: var(--primary-purple);
+    transform: translateY(-5px);
+}
+
+.impact-amount {
+    background: var(--primary-purple);
+    color: var(--white);
+    font-size: 32px;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    display: inline-block;
+    min-width: 120px;
+}
+
+.impact-description {
+    font-size: 18px;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+}
+
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: var(--primary-pink);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Form Container */
+.donation-form-section {
+    background: var(--white);
+    padding: 60px 0;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Testimonial */
+.testimonial {
+    background: var(--gray-100);
+    padding: 40px;
+    border-radius: 15px;
+    margin: 40px 0;
+    text-align: center;
+    font-style: italic;
+}
+
+.testimonial-quote {
+    font-size: 18px;
+    color: var(--gray-900);
+    margin-bottom: 15px;
+}
+
+.testimonial-author {
+    font-weight: bold;
+    color: var(--primary-purple);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .donate-hero h1 { font-size: 32px; }
+    .form-container { padding: 20px; }
+}
+</style>
+
+<!-- Hero Section -->
+<section class="donate-hero">
+    <div class="container">
+        <h1>Make a Donation</h1>
+        <p>Your donation directly funds research for eosinophilic diseases</p>
+        <div class="volunteer-badge">
+            ✨ 100% of donations go to research - we are an all-volunteer organization
+        </div>
+    </div>
+</section>
+
+<!-- Impact Section -->
+<section class="impact-section">
+    <div class="container">
+        <h2 style="text-align: center; color: var(--primary-purple); margin-bottom: 40px; font-size: 36px;">Your Impact</h2>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-amount">$50</div>
+                <div class="impact-description">Conference attendance for one family</div>
+            </div>
+            <div class="impact-card">
+                <div class="popular-badge">Most Popular</div>
+                <div class="impact-amount">$100</div>
+                <div class="impact-description">Educational materials for 10 families</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-amount">$250</div>
+                <div class="impact-description">Lab equipment for one research day</div>
+            </div>
+        </div>
+
+        <!-- Mock Donation Form -->
+        <div class="form-container">
+            <h3 style="color: var(--primary-purple); text-align: center; margin-bottom: 30px;">Donation Form</h3>
+            <p style="text-align: center; margin-bottom: 30px;">This would be implemented with Gravity Forms and PayPal/Stripe integration as detailed in the PowerPack setup guide.</p>
+            
+            <div style="background: var(--gray-100); padding: 30px; border-radius: 15px; text-align: center;">
+                <h4 style="color: var(--primary-purple); margin-bottom: 15px;">Features Include:</h4>
+                <ul style="text-align: left; max-width: 400px; margin: 0 auto;">
+                    <li>Multiple donation amount options</li>
+                    <li>One-time or monthly recurring</li>
+                    <li>Memorial/honor donation fields</li>
+                    <li>Secure PayPal/Stripe processing</li>
+                    <li>Automated email confirmations</li>
+                    <li>Mobile-responsive design</li>
+                </ul>
+                <br>
+                <a href="#styleguide" onclick="navigateTo('styleguide')" style="background: var(--primary-purple); color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: bold;">View Implementation Guide</a>
+            </div>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="testimonial">
+            <div class="testimonial-quote">
+                "When we asked doctors about a cure, they said there was no money for research. That's when I made it my mission to raise funds so research could continue. Every donation brings us closer to better treatments and a cure."
+            </div>
+            <div class="testimonial-author">— Shay Kyle, Founder, CURED Foundation</div>
+        </div>
+    </div>
+</section>

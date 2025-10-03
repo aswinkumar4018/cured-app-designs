@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURED Foundation - Design System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Brand Colors */
+        :root {
+            --primary-purple: #663399;
+            --primary-pink: #E91E63;
+            --light-purple: #8E44AD;
+            --light-pink: #F06292;
+            --white: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-600: #6c757d;
+            --gray-900: #212529;
+        }
+        
+        body { 
+            font-family: 'Open Sans', Arial, sans-serif; 
+            line-height: 1.6; 
+            color: var(--gray-900);
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* App Layout */
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-purple);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--gray-900);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-purple);
+            background: var(--gray-100);
+        }
+        
+        .donate-btn {
+            background: var(--primary-purple);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .donate-btn:hover { 
+            background: var(--light-purple); 
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+        }
+        
+        /* Route Container */
+        .route {
+            display: none;
+        }
+        
+        .route.active {
+            display: block;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 100px 0;
+            color: var(--gray-600);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-purple);
+            cursor: pointer;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            margin: 20px;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-600);
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-purple);
+        }
+
+        .implementation-guide {
+            line-height: 1.6;
+        }
+
+        .implementation-guide h3 {
+            color: var(--primary-purple);
+            font-size: 24px;
+            margin: 30px 0 15px 0;
+            border-bottom: 2px solid var(--primary-pink);
+            padding-bottom: 8px;
+        }
+
+        .implementation-guide h4 {
+            color: var(--primary-purple);
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+        }
+
+        .implementation-guide ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .implementation-guide li {
+            margin-bottom: 8px;
+        }
+
+        .code-snippet {
+            background: var(--gray-900);
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+
+        .highlight-box {
+            background: var(--gray-100);
+            padding: 20px;
+            border-left: 4px solid var(--primary-purple);
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 10px;
+                padding: 20px;
+                max-height: 90vh;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            
+            .nav-menu.mobile-open {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .header-content {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">CURED Foundation</div>
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+                    <nav>
+                        <ul class="nav-menu" id="navMenu">
+                            <li><a href="#home" onclick="navigateTo('home')" class="nav-link">Home</a></li>
+                            <li><a href="#about" onclick="scrollToSection('about')" class="nav-link">About</a></li>
+                            <li><a href="#resources" onclick="scrollToSection('resources')" class="nav-link">Resources</a></li>
+                            <li><a href="#events" onclick="scrollToSection('events')" class="nav-link">Events</a></li>
+                            <li><a href="#directory" onclick="navigateTo('directory')" class="nav-link">Medical Directory</a></li>
+                        </ul>
+                    </nav>
+                    <a href="#donation" onclick="navigateTo('donation')" class="donate-btn">💜 DONATE</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Loading State -->
+            <div id="loading" class="loading">
+                <div class="container">
+                    <h2>Loading...</h2>
+                </div>
+            </div>
+
+            <!-- Routes -->
+            <div id="home-route" class="route">
+                <!-- Homepage content will be loaded here -->
+            </div>
+
+            <div id="donation-route" class="route">
+                <!-- Donation page content will be loaded here -->
+            </div>
+
+            <div id="styleguide-route" class="route">
+                <!-- Style guide content will be loaded here -->
+            </div>
+
+            <div id="directory-route" class="route">
+                <!-- Medical directory content will be loaded here -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2025 CURED Foundation Design System. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Implementation Guide Modal -->
+    <div id="implementationModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeImplementationGuide()">&times;</button>
+            <div class="implementation-guide">
+                <h2 style="color: var(--primary-purple); text-align: center; margin-bottom: 30px;">CURED Foundation Donation Form Implementation Guide</h2>
+                
+                <h3>🎯 Overview</h3>
+                <p>This guide provides step-by-step instructions for implementing the CURED Foundation donation form using Beaver Builder, PowerPack modules, and Gravity Forms.</p>
+
+                <div class="highlight-box">
+                    <h4>Key Requirements Addressed:</h4>
+                    <ul>
+                        <li>Memorial/honor donation fields (fixes current PayPal issue)</li>
+                        <li>Monthly recurring donation options</li>
+                        <li>Mobile-responsive design</li>
+                        <li>Secure payment processing</li>
+                        <li>Email delivery fixes for WPX/GoDaddy setup</li>
+                    </ul>
+                </div>
+
+                <h3>🛠️ Required Plugins</h3>
+                <ul>
+                    <li><strong>Beaver Builder Pro</strong></li>
+                    <li><strong>PowerPack for Beaver Builder</strong></li>
+                    <li><strong>Gravity Forms</strong></li>
+                    <li><strong>Gravity Forms PayPal Add-on</strong> (or Stripe Add-on)</li>
+                </ul>
+
+                <h3>📋 Step 1: Create Donation Page Layout</h3>
+                <h4>Hero Section (PowerPack)</h4>
+                <div class="code-snippet">
+Row Settings:
+- Width: Full Width
+- Background: Gradient (#663399 to #E91E63)
+- Height: Custom (500px)
+
+PowerPack Heading Module:
+- Text: "Make a Donation"
+- Typography: 48px, Bold, White, Center
+- Animation: Fade In Up</div>
+
+                <h4>Impact Cards Section</h4>
+                <div class="code-snippet">
+PowerPack Info Box Grid:
+- Layout: 3 Columns
+- Gap: 30px
+
+Info Box 1: $50 - Conference attendance
+Info Box 2: $100 - Educational materials (add "Most Popular" badge)
+Info Box 3: $250 - Lab equipment
+
+Styling:
+- Background: White
+- Border: 2px solid #e9ecef
+- Border Radius: 15px
+- Hover Effect: Border color to #663399, Move up 5px</div>
+
+                <h3>📝 Step 2: Gravity Forms Configuration</h3>
+                <h4>Form Fields Setup</h4>
+                <div class="code-snippet">
+Field 1: Donation Amount (Radio Buttons)
+- Choices: $25|25, $50|50, $100|100, $250|250, Other|other
+- CSS Class: "donation-amounts"
+
+Field 2: Custom Amount (Number)
+- Conditional Logic: Show if "Donation Amount" is "Other"
+- Minimum: 10
+
+Field 3: Donation Type (Radio Buttons)  
+- Choices: One-time|one-time, Monthly|monthly
+- CSS Class: "donation-frequency"
+
+Field 4: Memorial Options (Checkbox)
+- Choices: In Memory Of|memorial, In Honor Of|honor
+
+Field 5-6: Memorial/Honor Name Fields (Text)
+- Conditional Logic: Show based on checkbox selections</div>
+
+                <h3>🎨 Step 3: Custom CSS Implementation</h3>
+                <div class="code-snippet">
+/* Donation Amount Styling */
+.donation-amounts .gchoice {
+    display: inline-block !important;
+    width: 18% !important;
+    margin-right: 2% !important;
+}
+
+.donation-amounts .gchoice label {
+    display: block !important;
+    background: #f8f9fa !important;
+    border: 2px solid #e9ecef !important;
+    border-radius: 10px !important;
+    padding: 20px !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.donation-amounts .gchoice input:checked + label {
+    background: #663399 !important;
+    color: white !important;
+    border-color: #663399 !important;
+}</div>
+
+                <h3>💳 Step 4: Payment Integration</h3>
+                <h4>PayPal Setup</h4>
+                <ul>
+                    <li>Install Gravity Forms PayPal Add-on</li>
+                    <li>Configure PayPal Email: <strong>payments@curedfoundation.org</strong></li>
+                    <li>Set Transaction Type: <strong>Donation</strong></li>
+                    <li>Enable recurring payments for monthly donations</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>Memorial/Honor Donations Fix:</h4>
+                    <p>The current PayPal integration issue will be resolved by using Gravity Forms' conditional fields to properly pass memorial/honor information to PayPal's custom fields.</p>
+                </div>
+
+                <h3>📧 Step 5: Email Configuration</h3>
+                <h4>Fix WPX/GoDaddy Email Issues</h4>
+                <ul>
+                    <li>Install WP Mail SMTP plugin</li>
+                    <li>Configure SMTP settings for GoDaddy email</li>
+                    <li>Set up SPF and DKIM records</li>
+                    <li>Test all form notifications</li>
+                </ul>
+
+                <div class="code-snippet">
+SMTP Settings:
+- SMTP Host: smtpout.secureserver.net
+- Port: 465 (SSL) or 587 (TLS)
+- Authentication: Yes
+- Username: your-email@curedfoundation.org
+- Password: [Email account password]</div>
+
+                <h3>📱 Step 6: Mobile Optimization</h3>
+                <div class="code-snippet">
+@media (max-width: 768px) {
+    .donation-amounts .gchoice {
+        width: 48% !important;
+    }
+    
+    .donation-frequency .gchoice {
+        width: 100% !important;
+        margin-bottom: 15px !important;
+    }
+}</div>
+
+                <h3>✅ Step 7: Testing Checklist</h3>
+                <ul>
+                    <li>☐ Test all donation amounts</li>
+                    <li>☐ Verify memorial/honor fields show/hide correctly</li>
+                    <li>☐ Test PayPal payment processing (sandbox first)</li>
+                    <li>☐ Verify email notifications send properly</li>
+                    <li>☐ Test mobile responsiveness</li>
+                    <li>☐ Check form validation</li>
+                    <li>☐ Test monthly recurring donations</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>🔗 Additional Resources:</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                        <button onclick="showGravityFormsGuide()" style="background: var(--primary-pink); color: white; padding: 10px 20px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer;">PowerPack & Gravity Forms Setup</button>
+                        <button onclick="showBeaverBuilderGuide()" style="background: var(--primary-pink); color: white; padding: 10px 20px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer;">Beaver Builder Instructions</button>
+                        <button onclick="showSiteAnalysis()" style="background: var(--primary-pink); color: white; padding: 10px 20px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer;">Current Site Analysis</button>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button onclick="navigateTo('styleguide')" style="background: var(--primary-purple); color: white; padding: 15px 30px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer; margin-right: 15px;">View Full Style Guide</button>
+                    <button onclick="closeImplementationGuide()" style="background: var(--gray-600); color: white; padding: 15px 30px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer;">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Beaver Builder Guide Modal -->
+    <div id="beaverBuilderModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBeaverBuilderGuide()">&times;</button>
+            <div class="implementation-guide">
+                <h2 style="color: var(--primary-purple); text-align: center; margin-bottom: 30px;">🦫 Beaver Builder + PowerPack Instructions</h2>
+                
+                <h3>📋 HOMEPAGE CONSTRUCTION</h3>
+                
+                <h4>Section 1: Hero Section</h4>
+                <div class="code-snippet">
+Row Settings:
+- Width: Full Width
+- Height: Custom (600px)
+- Background: Gradient (#663399 to #E91E63)
+
+PowerPack Heading:
+- Text: "Campaign Urging Research for Eosinophilic Diseases"
+- HTML Tag: H1
+- Typography: 48px, Bold, White
+- Alignment: Center
+- Animation: Fade In Up
+
+PowerPack Dual Button:
+- Button 1: "DONATE NOW" (White bg, Purple text)
+- Button 2: "OUR STORY" (Outline, White border)
+- Spacing: 20px, Center aligned</div>
+
+                <h4>Section 2: Mission Section</h4>
+                <div class="code-snippet">
+Row Settings:
+- Width: Full Width
+- Background: #f8f9fa
+- Padding: 80px top/bottom
+
+Column 1 (50%): PowerPack Heading + Text
+Column 2 (50%): PowerPack Info Box Grid (2x2)
+
+Info Box Grid Settings:
+- Layout: 2x2 Grid
+- Box 1: "$5M+" - "Donated to Research"
+- Box 2: "16,000+" - "People Impacted"
+- Box 3: "100%" - "Volunteer Organization"
+- Box 4: "Biennial" - "Patient Conference"</div>
+
+                <h4>Section 3: Features (What We Offer)</h4>
+                <div class="code-snippet">
+PowerPack Info List Module:
+- Layout: Grid (3 columns)
+- Item 1: Icon 🔬, Title "Research Funding"
+- Item 2: Icon 📚, Title "Educational Materials"
+- Item 3: Icon 🏛️, Title "Advocacy"
+
+Card Styling:
+- Background: White
+- Box Shadow: 0 10px 30px rgba(0,0,0,0.1)
+- Border Radius: 15px
+- Hover Effect: Move Up</div>
+
+                <h3>🎨 POWERPACK MODULE SETTINGS</h3>
+                
+                <div class="highlight-box">
+                    <h4>PowerPack Heading Module:</h4>
+                    <ul>
+                        <li>Advanced typography options</li>
+                        <li>Animation effects (Fade In Up, Slide In Left)</li>
+                        <li>Responsive controls for mobile</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>PowerPack Info Box Grid:</h4>
+                    <ul>
+                        <li>Grid layout control (2x2, 3x1, etc.)</li>
+                        <li>Custom styling options</li>
+                        <li>Hover effects and animations</li>
+                        <li>Icon customization</li>
+                    </ul>
+                </div>
+
+                <h3>📱 RESPONSIVE SETTINGS</h3>
+                <div class="code-snippet">
+Mobile Breakpoints (PowerPack):
+- Tablet (768px): 2 columns → 1 column
+- Mobile (480px): All grids single column
+- Reduce padding: 80px → 40px → 20px
+- Font sizes: Auto-adjust or manual override</div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button onclick="closeBeaverBuilderGuide()" style="background: var(--gray-600); color: white; padding: 15px 30px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer;">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gravity Forms Guide Modal -->
+    <div id="gravityFormsModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGravityFormsGuide()">&times;</button>
+            <div class="implementation-guide">
+                <h2 style="color: var(--primary-purple); text-align: center; margin-bottom: 30px;">📝 PowerPack & Gravity Forms Complete Setup</h2>
+                
+                <h3>🛠️ FORM CONFIGURATION</h3>
+                
+                <h4>Donation Form Fields</h4>
+                <div class="code-snippet">
+Form Name: "CURED Donation Form"
+CSS Class: "cured-donation-form"
+
+Field 1: HTML Block
+Content: &lt;h3&gt;🎯 Select Donation Amount&lt;/h3&gt;
+
+Field 2: Radio Buttons (Donation Amount)
+- $25 | 25
+- $50 | 50  
+- $100 | 100 (Default)
+- $250 | 250
+- Other Amount | other
+CSS Class: "donation-amounts"
+
+Field 3: Number (Custom Amount)
+- Conditional Logic: Show if Amount = "Other Amount"
+- Minimum: 10
+- Placeholder: "Enter custom amount"
+
+Field 4: Radio Buttons (Frequency)
+- One-time Donation | one-time (Default)
+- Monthly Recurring | monthly
+CSS Class: "donation-frequency"</div>
+
+                <h4>Memorial/Honor Fields</h4>
+                <div class="code-snippet">
+Field 5: HTML Block
+Content: &lt;h3&gt;💝 Memorial or Honor Donation&lt;/h3&gt;
+
+Field 6: Checkbox (Memorial/Honor Options)
+- In Memory Of | memorial
+- In Honor Of | honor
+
+Field 7: Text (Memorial Name)
+- Conditional: Show if "memorial" checked
+- Placeholder: "Enter name"
+
+Field 8: Text (Honor Name)  
+- Conditional: Show if "honor" checked
+- Placeholder: "Enter name"</div>
+
+                <h3>💳 PAYMENT INTEGRATION</h3>
+                
+                <div class="highlight-box">
+                    <h4>PayPal Configuration:</h4>
+                    <ul>
+                        <li>Install Gravity Forms PayPal Add-on</li>
+                        <li>PayPal Email: payments@curedfoundation.org</li>
+                        <li>Transaction Type: Donation</li>
+                        <li>Recurring: Enable for monthly donations</li>
+                    </ul>
+                </div>
+
+                <h4>Custom CSS for Forms</h4>
+                <div class="code-snippet">
+/* Donation Amount Buttons */
+.donation-amounts .gchoice {
+    display: inline-block !important;
+    width: 18% !important;
+    margin-right: 2% !important;
+}
+
+.donation-amounts .gchoice label {
+    display: block !important;
+    background: #f8f9fa !important;
+    border: 2px solid #e9ecef !important;
+    border-radius: 10px !important;
+    padding: 20px !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.donation-amounts .gchoice input:checked + label {
+    background: #663399 !important;
+    color: white !important;
+    border-color: #663399 !important;
+}
+
+/* Donation Frequency */
+.donation-frequency .gchoice {
+    display: inline-block !important;
+    width: 48% !important;
+    margin-right: 4% !important;
+}
+
+.donation-frequency .gchoice input:checked + label {
+    background: #E91E63 !important;
+    color: white !important;
+    border-color: #E91E63 !important;
+}
+
+/* Submit Button */
+.cured-donation-form .gform_button {
+    background: linear-gradient(135deg, #663399, #E91E63) !important;
+    color: white !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    padding: 20px 50px !important;
+    border: none !important;
+    border-radius: 50px !important;
+}</div>
+
+                <h3>📧 EMAIL NOTIFICATIONS</h3>
+                <div class="code-snippet">
+Admin Notification:
+- To: shay@curedfoundation.org
+- Subject: "New Donation - ${Donation Amount:1}"
+- Message: Include all donor info + donation details
+
+Donor Confirmation:
+- To: {Email Address}
+- Subject: "Thank you for your donation!"
+- Message: Custom thank you with tax receipt info</div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button onclick="closeGravityFormsGuide()" style="background: var(--gray-600); color: white; padding: 15px 30px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer;">Close Guide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site Analysis Modal -->
+    <div id="siteAnalysisModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSiteAnalysis()">&times;</button>
+            <div class="implementation-guide">
+                <h2 style="color: var(--primary-purple); text-align: center; margin-bottom: 30px;">📊 Current Site Analysis & Improvements</h2>
+                
+                <h3>🔍 CURRENT SITE ANALYSIS</h3>
+                <p><strong>Site:</strong> <a href="https://cured.48in48staging.com/" target="_blank">cured.48in48staging.com</a></p>
+                
+                <div class="highlight-box">
+                    <h4>✅ Current Strengths:</h4>
+                    <ul>
+                        <li>Clean, simple navigation structure</li>
+                        <li>Prominent "Donate" button in header</li>
+                        <li>Basic responsive framework in place</li>
+                        <li>Good content hierarchy with proper headings</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>❌ Critical Issues:</h4>
+                    <ul>
+                        <li>Generic placeholder content (Lorem Ipsum)</li>
+                        <li>Missing brand colors (purple/pink)</li>
+                        <li>Weak donation messaging</li>
+                        <li>No compelling storytelling about CURED's mission</li>
+                        <li>Form errors (registration/donation issues)</li>
+                        <li>Email delivery problems (WPX/GoDaddy)</li>
+                    </ul>
+                </div>
+
+                <h3>🚀 IMMEDIATE IMPROVEMENTS</h3>
+                
+                <h4>1. Content Replacement</h4>
+                <div class="code-snippet">
+Hero Section:
+- Replace with: "Campaign Urging Research for Eosinophilic Diseases"
+- Add Shay's story: "When doctors said there was no money for research..."
+- Include key stats: "$5M+ donated", "16,000+ helped", "100% volunteer"
+
+Mission Statement:
+- Add full CURED mission from questionnaire
+- Emphasize transparency: "100% of donations go to research"</div>
+
+                <h4>2. Visual Improvements</h4>
+                <div class="code-snippet">
+Brand Colors Implementation:
+- Primary Purple: #663399
+- Primary Pink: #E91E63
+- Significance: Colors eosinophils show in active disease biopsies
+
+Navigation Enhancement:
+- Add proper menu structure
+- Highlight donation button
+- Mobile hamburger menu</div>
+
+                <h4>3. Technical Fixes</h4>
+                <div class="code-snippet">
+Email Delivery (WPX/GoDaddy):
+- Install WP Mail SMTP plugin
+- SMTP Host: smtpout.secureserver.net
+- Port: 465 (SSL) or 587 (TLS)
+- Set up SPF/DKIM records
+
+Form Issues:
+- Replace with Gravity Forms
+- Proper PayPal integration
+- Add memorial/honor fields
+- Error handling and validation</div>
+
+                <h3>📈 CONVERSION OPTIMIZATION</h3>
+                
+                <div class="highlight-box">
+                    <h4>Donation Strategy:</h4>
+                    <ul>
+                        <li><strong>$50</strong> = Conference attendance for one family</li>
+                        <li><strong>$100</strong> = Educational materials for 10 families</li>
+                        <li><strong>$250</strong> = Lab equipment for one research day</li>
+                    </ul>
+                </div>
+
+                <h4>User Experience Priorities</h4>
+                <ul>
+                    <li>Tell Shay's founding story prominently</li>
+                    <li>Emphasize 100% volunteer organization</li>
+                    <li>Show research impact and progress</li>
+                    <li>Make donation process seamless</li>
+                    <li>Highlight upcoming Patient Education Conference</li>
+                </ul>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button onclick="closeSiteAnalysis()" style="background: var(--gray-600); color: white; padding: 15px 30px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer;">Close Analysis</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple Router
+        class Router {
+            constructor() {
+                this.routes = {};
+                this.currentRoute = '';
+                this.defaultRoute = 'home';
+                
+                // Bind events
+                window.addEventListener('hashchange', () => this.handleRoute());
+                window.addEventListener('load', () => this.handleRoute());
+            }
+            
+            // Add route
+            addRoute(path, contentLoader) {
+                this.routes[path] = contentLoader;
+            }
+            
+            // Navigate to route
+            navigate(path) {
+                window.location.hash = path;
+            }
+            
+            // Handle route change
+            handleRoute() {
+                const hash = window.location.hash.slice(1) || this.defaultRoute;
+                this.loadRoute(hash);
+            }
+            
+            // Load route content
+            async loadRoute(path) {
+                // Show loading
+                this.showLoading();
+                
+                // Hide all routes
+                document.querySelectorAll('.route').forEach(route => {
+                    route.classList.remove('active');
+                });
+                
+                // Update navigation
+                this.updateNavigation(path);
+                
+                try {
+                    // Load route content
+                    if (this.routes[path]) {
+                        await this.routes[path]();
+                        document.getElementById(`${path}-route`).classList.add('active');
+                    } else {
+                        // Default to home
+                        await this.routes[this.defaultRoute]();
+                        document.getElementById(`${this.defaultRoute}-route`).classList.add('active');
+                    }
+                    
+                    this.currentRoute = path;
+                } catch (error) {
+                    console.error('Error loading route:', error);
+                } finally {
+                    this.hideLoading();
+                }
+            }
+            
+            // Show loading state
+            showLoading() {
+                document.getElementById('loading').style.display = 'block';
+            }
+            
+            // Hide loading state
+            hideLoading() {
+                document.getElementById('loading').style.display = 'none';
+            }
+            
+            // Update navigation active state
+            updateNavigation(path) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${path}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        // Initialize router
+        const router = new Router();
+
+        // Route content (embedded to avoid CORS issues)
+        const routeContent = {
+            home: `<!-- Homepage Content -->
+<style>
+/* Homepage Specific Styles */
+.hero {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+    color: var(--white);
+    padding: 100px 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: var(--white);
+    color: var(--primary-purple);
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: transform 0.3s;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 30px;
+    border: 2px solid var(--white);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); }
+
+/* Mission Section */
+.mission {
+    padding: 80px 0;
+    background: var(--gray-100);
+}
+
+.mission-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.mission h2 {
+    font-size: 36px;
+    color: var(--primary-purple);
+    margin-bottom: 20px;
+}
+
+.mission p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.mission-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-purple);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--gray-600);
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 36px;
+    color: var(--primary-purple);
+    margin-bottom: 60px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover { transform: translateY(-10px); }
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    color: var(--white);
+}
+
+.feature-card h3 {
+    font-size: 24px;
+    color: var(--primary-purple);
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--gray-600);
+    margin-bottom: 20px;
+}
+
+/* Conference Section */
+.conference {
+    background: var(--primary-pink);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.conference h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.conference p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Newsletter Section */
+.newsletter {
+    background: var(--gray-100);
+    padding: 60px 0;
+    text-align: center;
+}
+
+.newsletter h2 {
+    font-size: 32px;
+    color: var(--primary-purple);
+    margin-bottom: 20px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 15px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+.newsletter-form button {
+    background: var(--primary-purple);
+    color: var(--white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .mission-content { grid-template-columns: 1fr; }
+    .mission-stats { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+}
+</style>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>Campaign Urging Research for Eosinophilic Diseases</h1>
+        <p>When doctors told us there was no cure because there was no money for research, we knew we had to act. Join us in fighting for better treatments and a cure.</p>
+        <div class="hero-buttons">
+            <a href="#donation" onclick="navigateTo('donation')" class="btn-primary">DONATE NOW</a>
+            <a href="#about" class="btn-secondary">OUR STORY</a>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="mission" id="about">
+    <div class="container">
+        <div class="mission-content">
+            <div>
+                <h2>Our Mission</h2>
+                <p>CURED is dedicated to those suffering from Eosinophilic Gastrointestinal Diseases (EGID). We raise substantial funding for research, advocate for patients and families, and work to educate and increase awareness about these complex diseases.</p>
+                <p><strong>100% of donations go directly to research - we are an all-volunteer organization.</strong></p>
+            </div>
+            <div class="mission-stats">
+                <div class="stat-item">
+                    <div class="stat-number">$5M+</div>
+                    <div class="stat-label">Donated to Research</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">16,000+</div>
+                    <div class="stat-label">People Impacted</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Volunteer Organization</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Biennial</div>
+                    <div class="stat-label">Patient Conference</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="resources">
+    <div class="container">
+        <h2>What We Offer</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Research Funding</h3>
+                <p>We've donated over $5 million to fund vital research for better treatments and cures for eosinophilic diseases.</p>
+                <a href="#" class="btn-secondary" style="color: var(--primary-purple); border-color: var(--primary-purple);">Learn More</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Educational Materials</h3>
+                <p>Comprehensive resources for patients, families, and medical professionals to understand and manage EGID.</p>
+                <a href="#" class="btn-secondary" style="color: var(--primary-purple); border-color: var(--primary-purple);">Resources</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏛️</div>
+                <h3>Advocacy</h3>
+                <p>Fighting for formula coverage legislation and advocating for patient rights at the federal and state level.</p>
+                <a href="#" class="btn-secondary" style="color: var(--primary-purple); border-color: var(--primary-purple);">Get Involved</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Conference Section -->
+<section class="conference" id="events">
+    <div class="container">
+        <h2>Patient Education Conference 2025</h2>
+        <p>Join leading EGID doctors and researchers from around the world for our biennial conference. Connect with other families and learn about the latest research and treatments.</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn-primary">REGISTER NOW</a>
+            <a href="#" class="btn-secondary">LEARN MORE</a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter">
+    <div class="container">
+        <h2>Stay Informed</h2>
+        <p>Subscribe to our newsletter for updates on research, events, and patient resources</p>
+        <div class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">SUBSCRIBE</button>
+        </div>
+    </div>
+</section>`,
+
+            donation: `<!-- Donation Page Content -->
+<style>
+/* Donation Page Specific Styles */
+.donate-hero {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.donate-hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.donate-hero p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.volunteer-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 15px 30px;
+    border-radius: 25px;
+    display: inline-block;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Impact Section */
+.impact-section {
+    background: var(--white);
+    padding: 60px 0;
+    margin-top: -30px;
+    border-radius: 20px 20px 0 0;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.impact-card {
+    background: var(--white);
+    border: 2px solid #e9ecef;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.impact-card:hover {
+    border-color: var(--primary-purple);
+    transform: translateY(-5px);
+}
+
+.impact-amount {
+    background: var(--primary-purple);
+    color: var(--white);
+    font-size: 32px;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    display: inline-block;
+    min-width: 120px;
+}
+
+.impact-description {
+    font-size: 18px;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+}
+
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: var(--primary-pink);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Form Container */
+.donation-form-section {
+    background: var(--white);
+    padding: 60px 0;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Testimonial */
+.testimonial {
+    background: var(--gray-100);
+    padding: 40px;
+    border-radius: 15px;
+    margin: 40px 0;
+    text-align: center;
+    font-style: italic;
+}
+
+.testimonial-quote {
+    font-size: 18px;
+    color: var(--gray-900);
+    margin-bottom: 15px;
+}
+
+.testimonial-author {
+    font-weight: bold;
+    color: var(--primary-purple);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .donate-hero h1 { font-size: 32px; }
+    .form-container { padding: 20px; }
+}
+</style>
+
+<!-- Hero Section -->
+<section class="donate-hero">
+    <div class="container">
+        <h1>Make a Donation</h1>
+        <p>Your donation directly funds research for eosinophilic diseases</p>
+        <div class="volunteer-badge">
+            ✨ 100% of donations go to research - we are an all-volunteer organization
+        </div>
+    </div>
+</section>
+
+<!-- Impact Section -->
+<section class="impact-section">
+    <div class="container">
+        <h2 style="text-align: center; color: var(--primary-purple); margin-bottom: 40px; font-size: 36px;">Your Impact</h2>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-amount">$50</div>
+                <div class="impact-description">Conference attendance for one family</div>
+            </div>
+            <div class="impact-card">
+                <div class="popular-badge">Most Popular</div>
+                <div class="impact-amount">$100</div>
+                <div class="impact-description">Educational materials for 10 families</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-amount">$250</div>
+                <div class="impact-description">Lab equipment for one research day</div>
+            </div>
+        </div>
+
+        <!-- Mock Donation Form -->
+        <div class="form-container">
+            <h3 style="color: var(--primary-purple); text-align: center; margin-bottom: 30px;">Donation Form</h3>
+            <p style="text-align: center; margin-bottom: 30px;">This would be implemented with Gravity Forms and PayPal/Stripe integration as detailed in the PowerPack setup guide.</p>
+            
+            <div style="background: var(--gray-100); padding: 30px; border-radius: 15px; text-align: center;">
+                <h4 style="color: var(--primary-purple); margin-bottom: 15px;">Features Include:</h4>
+                <ul style="text-align: left; max-width: 400px; margin: 0 auto;">
+                    <li>Multiple donation amount options</li>
+                    <li>One-time or monthly recurring</li>
+                    <li>Memorial/honor donation fields</li>
+                    <li>Secure PayPal/Stripe processing</li>
+                    <li>Automated email confirmations</li>
+                    <li>Mobile-responsive design</li>
+                </ul>
+                <br>
+                <button onclick="showImplementationGuide()" style="background: var(--primary-purple); color: white; padding: 12px 25px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer; font-size: 16px;">View Implementation Guide</button>
+            </div>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="testimonial">
+            <div class="testimonial-quote">
+                "When we asked doctors about a cure, they said there was no money for research. That's when I made it my mission to raise funds so research could continue. Every donation brings us closer to better treatments and a cure."
+            </div>
+            <div class="testimonial-author">— Shay Kyle, Founder, CURED Foundation</div>
+        </div>
+    </div>
+</section>`,
+
+            styleguide: `<style>
+/* Style Guide Specific Styles - included inline to avoid conflicts */
+.style-section {
+    margin-bottom: 60px;
+    background: var(--gray-100);
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.style-section h3 {
+    color: var(--primary-purple);
+    font-size: 28px;
+    margin-bottom: 30px;
+    border-bottom: 3px solid var(--primary-pink);
+    padding-bottom: 10px;
+}
+
+.color-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.color-swatch {
+    text-align: center;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.color-sample {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.color-info {
+    padding: 15px;
+}
+
+.color-name {
+    font-weight: bold;
+    color: var(--gray-900);
+}
+
+.color-value {
+    color: var(--gray-600);
+    font-size: 14px;
+}
+
+.code-block {
+    background: var(--gray-900);
+    color: #00ff00;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    overflow-x: auto;
+}
+
+.component-example {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e9ecef;
+}
+
+.button-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+</style>
+
+<section style="padding: 80px 0; background: var(--white);">
+    <div class="container">
+        <h1 style="text-align: center; font-size: 36px; color: var(--primary-purple); margin-bottom: 60px;">CURED Foundation Style Guide</h1>
+        
+        <!-- Brand Colors -->
+        <div class="style-section">
+            <h3>🎨 Brand Colors</h3>
+            <p>Purple and pink represent the colors eosinophils show up when disease is active on biopsies.</p>
+            <div class="color-palette">
+                <div class="color-swatch">
+                    <div class="color-sample" style="background: #663399;">Primary Purple</div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Purple</div>
+                        <div class="color-value">#663399</div>
+                        <div class="color-value">rgb(102, 51, 153)</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-sample" style="background: #E91E63;">Primary Pink</div>
+                    <div class="color-info">
+                        <div class="color-name">Primary Pink</div>
+                        <div class="color-value">#E91E63</div>
+                        <div class="color-value">rgb(233, 30, 99)</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-sample" style="background: #ffffff; color: #333; border: 1px solid #ddd;">White</div>
+                    <div class="color-info">
+                        <div class="color-name">White</div>
+                        <div class="color-value">#ffffff</div>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+/* CSS Variables */
+:root {
+    --primary-purple: #663399;
+    --primary-pink: #E91E63;
+    --white: #ffffff;
+    --gray-100: #f8f9fa;
+}</div>
+        </div>
+
+        <!-- Typography -->
+        <div class="style-section">
+            <h3>📝 Typography</h3>
+            <div class="component-example">
+                <h1 style="color: var(--primary-purple); margin-bottom: 15px;">Heading 1 - 48px Bold (Hero Titles)</h1>
+                <h2 style="color: var(--primary-purple); margin-bottom: 15px;">Heading 2 - 36px Bold (Section Titles)</h2>
+                <h3 style="color: var(--primary-purple); margin-bottom: 15px;">Heading 3 - 24px Bold (Card Titles)</h3>
+                <p style="font-size: 20px; margin-bottom: 15px;">Large Body Text - 20px (Hero descriptions)</p>
+                <p style="font-size: 16px; margin-bottom: 15px;">Regular Body Text - 16px (Standard content)</p>
+            </div>
+            <div class="code-block">
+/* Typography Scale */
+.hero-title { font-size: 48px; font-weight: 700; }
+.section-title { font-size: 36px; font-weight: 700; }
+font-family: 'Open Sans', Arial, sans-serif;</div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="style-section">
+            <h3>🔘 Button Styles</h3>
+            <div class="button-showcase">
+                <a href="#" style="background: var(--white); color: var(--primary-purple); padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold;">Primary Button</a>
+                <a href="#" style="background: transparent; color: var(--primary-purple); border: 2px solid var(--primary-purple); padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold;">Secondary Button</a>
+                <a href="#" style="background: var(--primary-purple); color: var(--white); padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: bold;">💜 DONATE</a>
+            </div>
+            <div class="code-block">
+.btn-primary {
+    background: var(--white);
+    color: var(--primary-purple);
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+}</div>
+        </div>
+
+        <!-- Beaver Builder Implementation -->
+        <div class="style-section">
+            <h3>🦫 Beaver Builder + PowerPack Implementation</h3>
+            <div class="component-example">
+                <h4>PowerPack Modules Used</h4>
+                <ul style="margin-left: 20px;">
+                    <li><strong>PowerPack Heading</strong> - Typography with animations</li>
+                    <li><strong>PowerPack Info Box Grid</strong> - Statistics and features</li>
+                    <li><strong>PowerPack Dual Button</strong> - CTA button pairs</li>
+                    <li><strong>Gravity Forms</strong> - Newsletter signup and donations</li>
+                </ul>
+            </div>
+            
+            <div class="component-example">
+                <h4>Implementation Resources</h4>
+                <p>Access detailed guides directly from the donation page implementation modal:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                    <button onclick="navigateTo('donation')" style="background: var(--primary-purple); color: white; padding: 10px 20px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer;">Go to Donation Page</button>
+                    <button onclick="showBeaverBuilderGuide()" style="background: var(--primary-pink); color: white; padding: 10px 20px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer;">Beaver Builder Setup</button>
+                    <button onclick="showGravityFormsGuide()" style="background: var(--primary-pink); color: white; padding: 10px 20px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer;">Forms Configuration</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usage Guidelines -->
+        <div class="style-section">
+            <h3>📋 Usage Guidelines</h3>
+            <div class="component-example">
+                <h4>Brand Voice</h4>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Transparent</strong> - "100% of donations go to research"</li>
+                    <li><strong>Dedicated</strong> - "Campaign Urging Research for Eosinophilic Diseases"</li>
+                    <li><strong>Hopeful</strong> - "Fighting for better treatments and a cure"</li>
+                    <li><strong>Educational</strong> - Clear, accessible information</li>
+                </ul>
+            </div>
+            
+            <div class="component-example">
+                <h4>Key Messaging</h4>
+                <ul style="margin-left: 20px;">
+                    <li>"100% volunteer organization"</li>
+                    <li>"$5 Million+ donated to research"</li>
+                    <li>"Serving 16,000+ people annually"</li>
+                    <li>"Purple & Pink represent eosinophils in active disease biopsies"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>`,
+
+            directory: `<!-- Medical Directory Content -->
+<style>
+/* Directory Specific Styles */
+.directory-hero {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.directory-hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.search-section {
+    background: var(--white);
+    padding: 60px 0;
+    margin-top: -30px;
+    border-radius: 20px 20px 0 0;
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.search-form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.search-form input,
+.search-form select {
+    padding: 15px;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.search-form input {
+    flex: 1;
+}
+
+.search-btn {
+    background: var(--primary-purple);
+    color: var(--white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.directory-info {
+    background: var(--gray-100);
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.coming-soon {
+    background: var(--primary-pink);
+    color: var(--white);
+    padding: 60px 0;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .directory-hero h1 { font-size: 32px; }
+    .search-form { flex-direction: column; }
+}
+</style>
+
+<!-- Hero Section -->
+<section class="directory-hero">
+    <div class="container">
+        <h1>Medical Directory</h1>
+        <p>Find EGID specialists and healthcare providers in your area</p>
+    </div>
+</section>
+
+<!-- Search Section -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-container">
+            <h2 style="color: var(--primary-purple); margin-bottom: 30px;">Find a Specialist</h2>
+            
+            <div class="search-form">
+                <input type="text" placeholder="Enter city or zip code" />
+                <select>
+                    <option>All Specialties</option>
+                    <option>Gastroenterology</option>
+                    <option>Pediatric GI</option>
+                    <option>Allergy & Immunology</option>
+                    <option>Pathology</option>
+                </select>
+                <button class="search-btn">Search</button>
+            </div>
+
+            <div class="directory-info">
+                <h3 style="color: var(--primary-purple); margin-bottom: 15px;">Directory Information</h3>
+                <p>Our medical directory connects patients with healthcare providers experienced in treating Eosinophilic Gastrointestinal Diseases (EGID). This includes specialists in:</p>
+                <ul style="text-align: left; max-width: 400px; margin: 20px auto;">
+                    <li>Eosinophilic Esophagitis (EoE)</li>
+                    <li>Eosinophilic Gastritis (EG)</li>
+                    <li>Eosinophilic Colitis (EC)</li>
+                    <li>Other eosinophilic disorders</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Coming Soon Notice -->
+        <div class="coming-soon">
+            <h2>Enhanced Directory Coming Soon</h2>
+            <p>We're working to expand our medical directory with more comprehensive provider information and enhanced search capabilities.</p>
+            <div style="margin-top: 30px;">
+                <a href="#home" onclick="navigateTo('home')" style="background: var(--white); color: var(--primary-pink); padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; margin-right: 15px;">Return Home</a>
+                <a href="#styleguide" onclick="navigateTo('styleguide')" style="background: transparent; border: 2px solid var(--white); color: var(--white); padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold;">View Style Guide</a>
+            </div>
+        </div>
+    </div>
+</section>`
+        };
+
+        // Route loaders (updated to use embedded content)
+        router.addRoute('home', async () => {
+            document.getElementById('home-route').innerHTML = routeContent.home;
+        });
+
+        router.addRoute('donation', async () => {
+            document.getElementById('donation-route').innerHTML = routeContent.donation;
+        });
+
+        router.addRoute('styleguide', async () => {
+            document.getElementById('styleguide-route').innerHTML = routeContent.styleguide;
+        });
+
+        router.addRoute('directory', async () => {
+            document.getElementById('directory-route').innerHTML = routeContent.directory;
+        });
+
+        // Navigation functions
+        function navigateTo(route) {
+            router.navigate(route);
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('mobile-open');
+        }
+
+        function scrollToSection(sectionId) {
+            // Make sure we're on the home page first
+            if (router.currentRoute !== 'home') {
+                router.navigate('home');
+                // Wait for route to load, then scroll
+                setTimeout(() => {
+                    const element = document.getElementById(sectionId);
+                    if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 300);
+            } else {
+                // Already on home page, just scroll
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('mobile-open');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('mobile-open');
+        }
+
+        // Modal functions
+        function showImplementationGuide() {
+            document.getElementById('implementationModal').classList.add('show');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeImplementationGuide() {
+            document.getElementById('implementationModal').classList.remove('show');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modal when clicking outside of it
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('implementationModal');
+            if (event.target === modal) {
+                closeImplementationGuide();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeImplementationGuide();
+                closeBeaverBuilderGuide();
+                closeGravityFormsGuide();
+                closeSiteAnalysis();
+            }
+        });
+
+        // Additional modal functions
+        function showBeaverBuilderGuide() {
+            document.getElementById('beaverBuilderModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBeaverBuilderGuide() {
+            document.getElementById('beaverBuilderModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showGravityFormsGuide() {
+            document.getElementById('gravityFormsModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGravityFormsGuide() {
+            document.getElementById('gravityFormsModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showSiteAnalysis() {
+            document.getElementById('siteAnalysisModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSiteAnalysis() {
+            document.getElementById('siteAnalysisModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const modals = ['implementationModal', 'beaverBuilderModal', 'gravityFormsModal', 'siteAnalysisModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Fallback for inline content loading (if fetch fails)
+        async function loadInlineContent() {
+            // This can be used as fallback if external files aren't available
+            return {
+                home: `
+                    <!-- Home content would go here -->
+                    <div style="padding: 40px 0; text-align: center;">
+                        <h1 style="color: var(--primary-purple);">Welcome to CURED Foundation</h1>
+                        <p>Campaign Urging Research for Eosinophilic Diseases</p>
+                    </div>
+                `,
+                donation: `
+                    <!-- Donation content would go here -->
+                    <div style="padding: 40px 0; text-align: center;">
+                        <h1 style="color: var(--primary-purple);">Make a Donation</h1>
+                        <p>Your donation goes 100% to research</p>
+                    </div>
+                `,
+                styleguide: `
+                    <!-- Style guide content would go here -->
+                    <div style="padding: 40px 0; text-align: center;">
+                        <h1 style="color: var(--primary-purple);">Style Guide</h1>
+                        <p>Design system and component library</p>
+                    </div>
+                `
+            };
+        }
+    </script>
+</body>
+</html>
